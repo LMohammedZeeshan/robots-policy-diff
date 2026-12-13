@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172824">
+  <meta name="description" content="Compare two robots.txt policies and see which URLs change from allowed to blocked for a crawler.">
+  <title>Robots Policy Diff</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workbench</a>
+  <header>
+    <div class="wrap intro">
+      <h1>Robots Policy Diff</h1>
+      <p>Compare two robots.txt policies on the same URLs before you publish a change.</p>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript><p class="notice">Enable JavaScript to compare policies in this browser.</p></noscript>
+    <form id="comparison" autocomplete="off">
+      <div class="policies">
+        <div class="field">
+          <label for="before">Current robots.txt</label>
+          <textarea id="before" name="before" maxlength="60000" rows="7" spellcheck="false" autocapitalize="off" aria-describedby="before-warnings"></textarea>
+          <ul id="before-warnings" class="warnings" hidden></ul>
+        </div>
+        <div class="field">
+          <label for="after">Proposed robots.txt</label>
+          <textarea id="after" name="after" maxlength="60000" rows="7" spellcheck="false" autocapitalize="off" aria-describedby="after-warnings"></textarea>
+          <ul id="after-warnings" class="warnings" hidden></ul>
+        </div>
+      </div>
+      <div class="inputs">
+        <div class="field">
+          <label for="agent">Crawler token</label>
+          <input id="agent" name="agent" value="Googlebot" maxlength="100" required pattern="[a-zA-Z0-9_\-]+" title="Use letters, numbers, underscores, or hyphens" spellcheck="false" autocapitalize="off">
+        </div>
+        <div class="field">
+          <label for="targets">URLs to check</label>
+          <p id="target-help" class="help">Enter one URL or path per line from the same site.</p>
+          <textarea id="targets" name="targets" maxlength="50000" rows="4" required spellcheck="false" autocapitalize="off" aria-describedby="target-help target-error"></textarea>
+          <p id="target-error" class="notice" hidden></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Compare policies</button>
+        <button class="secondary" type="button" id="example">Reset to example</button>
+      </div>
+    </form>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Crawl decisions</h2>
+      <p id="summary" role="status">Results will appear here after a comparison.</p>
+      <ul id="decisions" class="decisions" aria-label="Results by URL"></ul>
+    </section>
+    <footer>Runs in your browser. <a href="https://github.com/LMohammedZeeshan/robots-policy-diff">Source and matching notes</a></footer>
+  </main>
+</body>
+</html>
