@@ -1,0 +1,8 @@
+{
+  "name": "robots-policy-diff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test robots.test.js"
+  }
+}
