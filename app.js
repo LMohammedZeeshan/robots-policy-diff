@@ -44,7 +44,7 @@ function compare(event) {
   showWarnings('before', current.warnings);
   showWarnings('after', proposed.warnings);
 
-  const rows = targets.value.split(/\r?\n/).map((source, index) => ({ url: source.trim(), line: index + 1 }))
+  const rows = targets.value.split(/\r\n?|\n/).map((source, index) => ({ url: source.trim(), line: index + 1 }))
     .filter(row => row.url);
   try {
     if (!rows.length || rows.length > 100) throw new Error('Enter between 1 and 100 URLs or paths.');
